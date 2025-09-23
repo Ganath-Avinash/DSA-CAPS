@@ -3,81 +3,79 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome to EventFlow</title>
-    <link rel="stylesheet" href="stylei.css">
+    <title>Event Registration System</title>
+    <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="icon" href="images/w.jpg">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 </head>
 <body>
+    <div id="notification-container"></div>
 
-    <header class="main-header">
-        <div class="logo">EventFlow</div>
-    </header>
+    <div class="container">
+        <header>
+            <h1>🗓️ Event Registration System</h1>
+            <p>Select an event below to manage its registrations.</p>
+        </header>
 
-    <main>
-        <section class="hero">
-            <div class="hero-content">
-                <h1 class="fade-in">Seamless Event Management</h1>
-                <p class="fade-in-delay">Your central hub for event registration. Simple, powerful, and elegant.
-                    <br>View our upcoming events below or jump right in to manage registrations.
-                </p>
-                <a href="index.html" class="cta-button fade-in-delay">Manage Registrations →</a>
-            </div>
-        </section>
+        <section id="event-selector" class="event-selector">
+            </section>
 
-        <section class="events-showcase">
-            <h2 class="section-title fade-in">Upcoming Events</h2>
-            <div class="events-grid">
-                <div class="event-promo-card fade-in">
-                    <div class="card-image-tech"></div>
-                    <div class="card-content">
-                        <h3>Tech Conference 2025</h3>
-                        <p class="details">
-                            <span class="icon">📅</span> October 26-28, 2025
-                        </p>
-                        <p class="details">
-                            <span class="icon">📍</span> Silicon Valley, CA
-                        </p>
-                        <p class="description">The annual gathering of the brightest minds in technology and innovation.</p>
+        <main id="management-panel" class="management-panel hidden">
+            <h2 id="current-event-title"></h2>
+
+            <div class="controls">
+                <div class="form-card">
+                    <h3>Register Participant</h3>
+                    <input type="text" id="participant-name" placeholder="Enter full name">
+                    <div class="buttons">
+                        <button id="register-btn">➕ Register (Queue)</button>
+                        <button id="priority-register-btn">⭐ Register with Priority (Stack)</button>
                     </div>
                 </div>
 
-                <div class="event-promo-card fade-in">
-                    <div class="card-image-music"></div>
-                    <div class="card-content">
-                        <h3>Indie Music Festival</h3>
-                        <p class="details">
-                            <span class="icon">📅</span> September 19-21, 2025
-                        </p>
-                        <p class="details">
-                            <span class="icon">📍</span> Goa, India
-                        </p>
-                        <p class="description">Experience three days of incredible live music from breakout indie artists.</p>
+                <div class="form-card">
+                    <h3>Manage a Participant</h3>
+                    <input type="text" id="search-name" placeholder="Enter name to find">
+                     <div class="buttons">
+                        <button id="search-btn">🔍 Search</button>
                     </div>
-                </div>
-
-                <div class="event-promo-card fade-in">
-                    <div class="card-image-art"></div>
-                    <div class="card-content">
-                        <h3>Modern Art Workshop</h3>
-                        <p class="details">
-                            <span class="icon">📅</span> November 15, 2025
-                        </p>
-                        <p class="details">
-                            <span class="icon">📍</span> Paris, France
-                        </p>
-                        <p class="description">Unleash your creativity in this hands-on workshop with renowned artists.</p>
+                    <hr class="divider">
+                    <input type="text" id="remove-name" placeholder="Enter name to remove">
+                     <div class="buttons">
+                        <button id="remove-btn">❌ Remove Participant</button>
                     </div>
                 </div>
             </div>
-        </section>
-    </main>
 
-    <footer class="main-footer">
-        <p>&copy; 2025 EventFlow. All rights reserved.</p>
-    </footer>
+            <div class="lists-container">
+                <div class="list-card">
+                    <h3>✅ Main Registration List (<span id="queue-count">0</span>/<span id="queue-max">0</span>)</h3>
+                    <ul id="main-queue">
+                        <li class="empty-placeholder">No one is registered yet.</li>
+                    </ul>
+                    <button id="cancel-btn">❌ Cancel First Registration</button>
+                </div>
 
+                <div class="list-card">
+                    <h3>⭐ Priority List (<span id="stack-count">0</span>/<span id="stack-max">0</span>)</h3>
+                    <ul id="priority-stack">
+                        <li class="empty-placeholder">The priority list is empty.</li>
+                    </ul>
+                     <button id="pop-btn">🗑️ Remove Last Priority</button>
+                </div>
+
+                <div class="list-card">
+                    <h3>⏳ Waiting List (<span id="waiting-count">0</span>)</h3>
+                    <ul id="waiting-list">
+                        <li class="empty-placeholder">The waiting list is empty.</li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
