@@ -1,88 +1,26 @@
-# 🎟️ Event Registration Organiser  
-### Using Stack & Queue (DSA Implementation)
+# Event Registration Organiser
 
----
+**An event sign-up page that runs on a queue, a stack and a waiting list.** Data Structures course project, in JavaScript and in C.
 
-## 📌 Project Overview
+| Structure | What it does here |
+|---|---|
+| **Queue** (first in, first out) | Normal registrations, 10 per event. The first to register is the first to leave |
+| **Stack** (last in, first out) | Priority registrations, 5 per event. The latest is handled first |
+| **Waiting list** (a second queue) | Fills up when the queue is full. When a place opens, the next person moves in by themselves |
 
-This project is a web-based **Event Registration Organiser** built using:
+You can also search for a person, remove someone by name, and see live counts. The same name can't register twice for one event.
 
-- 🌐 HTML  
-- 🎨 CSS  
-- ⚙️ JavaScript  
-- 📚 Core Data Structures (Stack, Queue & Priority Queue)
+## Run it
 
-The main objective of this project is to demonstrate how fundamental **Data Structures** like **Stack (LIFO)** and **Queue (FIFO)** can be applied in real-world event management systems.
+**[Try it live](https://ganath-avinash.github.io/DSA-CAPS/)**
 
----
+**In the browser:** open `intro.html` or `index.html`. No installation needed. Sample events are filled in, and changes are lost when the page is reloaded.
 
-## 🚀 Features
+**In C:**
 
-- 📝 Register participants for an event  
-- 📋 View registered participants  
-- ⏳ Process registrations in FIFO order using **Queue**  
-- ↩️ Undo/Remove latest actions using **Stack**  
-- 💻 Interactive and user-friendly interface  
-- 📱 Responsive design  
+```bash
+gcc "Source Code C/DSACAPS.c" -o events
+./events
+```
 
----
-
-## 🧠 Data Structures Used
-
-### 🔹 Queue (FIFO – First In First Out)
-Used to:
-- Manage event registrations  
-- Process participants in the order they registered  
-
-### 🔹 Stack (LIFO – Last In First Out)
-Used to:
-- Track recent operations  
-- Enable undo functionality  
-- Manage last-added entries  
-
----
-
-## 🎯 Learning Outcomes
-
-Through this project, I gained:
-
-- Practical implementation of Stack and Queue in JavaScript  
-- Understanding of real-world application of DSA  
-- Stronger DOM manipulation skills  
-- Improved logical thinking and problem-solving  
-- Experience in building structured frontend projects  
-
----
-
-## 🛠️ Technologies Used
-
-- HTML5  
-- CSS3  
-- JavaScript 
-- Data Structures (Stack & Queue & Priority Queue)  
-
----
-
-## 📸 How It Works
-
-1. User enters registration details.  
-2. Data is stored inside a **Queue** structure.  
-3. Registrations are processed using FIFO principle.  
-4. Recent actions are stored inside a **Stack**.  
-5. Undo functionality follows LIFO logic.  
-
----
-
-## 🔮 Future Improvements
-
-- Backend Integration (Node.js / Express)  
-- Database Storage (MongoDB / MySQL)  
-- Admin Dashboard  
-- Export Participant List  
-- Authentication & Role Management  
-
----
-
-### ⭐ If you find this project useful, consider giving it a star!
-
-
+Made by [Ganath Avinash](https://github.com/Ganath-Avinash).
