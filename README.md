@@ -12,6 +12,8 @@ You can also search for a person, remove someone by name, and see live counts. T
 
 ## Run it
 
+**[Try it live](https://ganath-avinash.github.io/DSA-CAPS/)**
+
 **In the browser:** open `intro.html` or `index.html`. No installation needed. Sample events are filled in, and changes are lost when the page is reloaded.
 
 **In C:**
